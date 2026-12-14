@@ -5,8 +5,8 @@ SQLAlchemy==2.0.30
 pydantic==2.7.4
 pydantic-settings==2.3.4
 PyYAML==6.0.1
-openai==1.35.7
-# openai==1.35.7 передаёт в httpx.Client(...) аргумент "proxies", который
+openai==3.66.0
+# openai==3.66.0 передаёт в httpx.Client(...) аргумент "proxies", который
 # в httpx 0.28+ убрали (TypeError: Client.__init__() got an unexpected
 # keyword argument 'proxies'). Без явного пина pip мог поставить более новый
 # httpx как транзитивную зависимость. Фиксируем совместимую версию.
