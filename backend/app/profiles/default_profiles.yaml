@@ -1,0 +1,43 @@
+# Предустановленные профили, загружаемые в БД при первом запуске приложения
+# (см. app/main.py -> startup event -> crud.seed_default_profiles).
+# Значения ГОСТ приведены для типовой курсовой/дипломной работы
+# (ГОСТ Р 7.0.11-2011 / ГОСТ 7.32-2017, упрощённо) — при необходимости
+# отредактируйте профиль через UI под требования конкретного вуза.
+
+- name: "ГОСТ для курсовых"
+  description: >
+    Базовый профиль по типовым требованиям ГОСТ к курсовым и дипломным
+    работам: Times New Roman 14pt, полуторный интервал, абзацный отступ 1.25 см.
+  font_name: "Times New Roman"
+  font_size: 14
+  line_spacing: 1.5
+  first_line_indent_cm: 1.25
+  alignment: "justify"
+  space_after_pt: 0
+  margin_left_cm: 3.0
+  margin_right_cm: 1.5
+  margin_top_cm: 2.0
+  margin_bottom_cm: 2.0
+  heading_style: "Heading 1"
+  heading_font: "Times New Roman"
+  heading_size: 16
+  heading_alignment: "center"
+
+- name: "Внутренний стандарт компании"
+  description: >
+    Пример корпоративного стандарта оформления документов: Calibri 12pt,
+    одинарный интервал, без абзацного отступа.
+  font_name: "Calibri"
+  font_size: 12
+  line_spacing: 1.0
+  first_line_indent_cm: 0.0
+  alignment: "left"
+  space_after_pt: 8
+  margin_left_cm: 2.0
+  margin_right_cm: 2.0
+  margin_top_cm: 2.0
+  margin_bottom_cm: 2.0
+  heading_style: "Heading 1"
+  heading_font: "Calibri"
+  heading_size: 14
+  heading_alignment: "left"

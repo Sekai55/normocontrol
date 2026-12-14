@@ -1,0 +1,30 @@
+# Caddy в локальной сети: HTTPS с собственным (внутренним) CA.
+#
+# Сертификат подписывается встроенным CA Caddy, а не Let's Encrypt —
+# публичного домена и доступа в интернет не требуется. Чтобы браузеры
+# клиентов не показывали предупреждение, корневой сертификат этого CA нужно
+# один раз установить в доверенные на каждой машине (см. README,
+# раздел «Развёртывание в локальной сети»).
+#
+# APP_DOMAIN задаётся в .env. Поддерживается как hostname
+# (normocontrol.lan), так и IP-адрес сервера (192.168.1.10).
+{$APP_DOMAIN:normocontrol.lan} {
+    tls internal
+
+    # Сжатие на уровне прокси (nginx тоже сжимает, но для ответов Caddy
+    # это дешевле, чем гонять несжатое по сети)
+    encode zstd gzip
+
+    header {
+        -Server
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "SAMEORIGIN"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        # ВАЖНО: Strict-Transport-Security здесь намеренно НЕ выставляется.
+        # HSTS кэшируется браузером, и при смене/потере внутреннего CA
+        # (например, удалили том caddy-data) сайт станет недоступен без
+        # ручной очистки HSTS в браузере.
+    }
+
+    reverse_proxy frontend:80
+}

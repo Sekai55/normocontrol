@@ -1,0 +1,49 @@
+name: Предложение
+description: Новая проверка, правило, провайдер или улучшение интерфейса
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую задачу это решает
+      description: Опишите ситуацию, в которой текущего поведения не хватает
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Предлагаемое решение
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Альтернативы
+      description: Какие ещё варианты вы рассматривали
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Область
+      options:
+        - Новая проверка / правило
+        - Профили и расширенные правила
+        - Список источников
+        - Автоисправление
+        - ИИ-анализ
+        - Интерфейс
+        - Docker / развёртывание
+        - Документация
+        - Другое
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: links
+    attributes:
+      label: Нормативные источники
+      options:
+        - label: Есть ссылка на ГОСТ/СТО с требованием (приложу ниже)

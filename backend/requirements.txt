@@ -1,0 +1,14 @@
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+python-docx==1.1.2
+SQLAlchemy==2.0.30
+pydantic==2.7.4
+pydantic-settings==2.3.4
+PyYAML==6.0.1
+openai==1.35.7
+# openai==1.35.7 передаёт в httpx.Client(...) аргумент "proxies", который
+# в httpx 0.28+ убрали (TypeError: Client.__init__() got an unexpected
+# keyword argument 'proxies'). Без явного пина pip мог поставить более новый
+# httpx как транзитивную зависимость. Фиксируем совместимую версию.
+httpx==0.27.2
+python-multipart==0.0.9

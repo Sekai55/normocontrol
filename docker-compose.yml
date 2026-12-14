@@ -1,0 +1,97 @@
+# Продакшен-конфигурация для локальной сети.
+#
+#   docker compose up -d --build        # развернуть/обновить
+#   docker compose ps                   # состояние
+#
+# Наружу (в LAN) открыты только 80/443 контейнера Caddy. Backend и frontend
+# живут во внутренней сети compose и не публикуют порты.
+#
+# Значения ${...} берутся из файла .env в этой же папке (см. .env.example).
+# Compose подставляет его автоматически, без явного env_file.
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: normocontrol-backend
+    environment:
+      # SQLite на именованном томе — данные переживают пересборку образа
+      DATABASE_URL: sqlite:////app/data/app.db
+      # Через nginx все запросы same-origin, поэтому CORS не нужен.
+      # Переменная оставлена для прямого доступа к API при отладке.
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      ENABLE_LLM_ANALYSIS: ${ENABLE_LLM_ANALYSIS:-false}
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://host.docker.internal:11434/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-ollama}
+      LLM_MODEL_NAME: ${LLM_MODEL_NAME:-qwen2.5:7b}
+      LLM_TIMEOUT: ${LLM_TIMEOUT:-120}
+      TZ: ${TZ:-Europe/Moscow}
+    # host.docker.internal на Linux без этой записи не резолвится:
+    # нужен для обращения к Ollama, запущенной на самом сервере.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - backend-data:/app/data
+    restart: unless-stopped
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 1G
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: normocontrol-frontend
+    depends_on:
+      backend:
+        # Ждём не просто старта контейнера, а готовности /api/health:
+        # иначе первые запросы после `up` получают 502.
+        condition: service_healthy
+    restart: unless-stopped
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 128M
+
+  caddy:
+    image: caddy:2.8-alpine
+    container_name: normocontrol-caddy
+    depends_on:
+      frontend:
+        condition: service_healthy
+    environment:
+      # Имя, по которому приложение открывается в локальной сети.
+      # Может быть как hostname (normocontrol.lan), так и IP-адресом сервера.
+      APP_DOMAIN: ${APP_DOMAIN:-normocontrol.lan}
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # /data хранит собственный CA Caddy и выданные сертификаты.
+      # Удаление этого тома = все клиенты заново увидят предупреждение
+      # браузера и корневой сертификат придётся устанавливать повторно.
+      - caddy-data:/data
+      - caddy-config:/config
+    restart: unless-stopped
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 128M
+
+volumes:
+  backend-data:
+  caddy-data:
+  caddy-config:

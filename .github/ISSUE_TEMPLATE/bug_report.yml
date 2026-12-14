@@ -1,0 +1,76 @@
+name: Сообщение об ошибке
+description: Что-то работает не так — проверка, автоисправление, интерфейс или развёртывание
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за отчёт! Чтобы проблему можно было воспроизвести, заполните поля ниже.
+        Если ошибка связана с конкретным документом и его содержимым — по возможности
+        приложите обезличенный `.docx` или выдержку из него.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: Что произошло
+      description: Опишите фактическое поведение и текст ошибки, если он есть
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Ожидаемое поведение
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги воспроизведения
+      placeholder: |
+        1. Открыть страницу «Анализ»
+        2. Загрузить файл ...
+        3. Выбрать профиль ...
+        4. Нажать «Проверить»
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Область
+      options:
+        - Формальные проверки
+        - Структурные требования
+        - Список источников
+        - Автоисправление
+        - Структура и сведения о документе
+        - ИИ-анализ
+        - Интерфейс
+        - Docker / развёртывание
+        - Другое
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Версия / коммит
+      description: Вывод `git rev-parse --short HEAD` или дата клонирования
+      placeholder: "a1b2c3d"
+
+  - type: input
+    id: environment
+    attributes:
+      label: Окружение
+      description: ОС, браузер, способ запуска (docker compose / npm run dev)
+      placeholder: "Ubuntu 24.04, Firefox 128, docker compose"
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Логи
+      description: "`docker compose logs backend --tail 100` или консоль браузера"
+      render: shell

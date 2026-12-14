@@ -1,0 +1,296 @@
+# profiles/vkbr_bgpu.yaml
+# СТО 7.3-2.5.02-2023, БГПУ. Выпускная квалификационная бакалаврская работа.
+#
+# ИСТОРИЯ ИСПРАВЛЕНИЙ:
+#   v1 (первая сверка, без первоисточника): ошибочно изменил
+#      pagination.start_from_page с 3 на 5, предположив, что номер страницы
+#      ВВЕДЕНИЯ высчитывается из количества скрытых от нумерации разделов
+#      (титул, задание, реферат, оглавление). ЭТО БЫЛО НЕВЕРНО.
+#   v2 (после сверки с оригиналом СТО 7.3-2.5.02-2023, п. 6.5.1): в документе
+#      прямо и безусловно сказано — "сквозную нумерацию по всему тексту,
+#      начиная с цифры «3» (раздел «ВВЕДЕНИЕ»)". Это фиксированное правило,
+#      а не производное от числа предшествующих страниц. Значение ВОЗВРАЩЕНО
+#      к исходным 3.
+#   title_page.template по-прежнему приведён к "vkbr_title_bgpu" (в исходнике
+#      было расхождение "vkr_title_bgpu" / код профиля "vkbr_bgpu") — эта
+#      правка не связана с первоисточником, чисто согласование именования,
+#      проверьте фактическое имя файла шаблона у себя.
+profile:
+  name: "ВКБР — БГПУ (СТО 7.3-2.5.02-2023)"
+  code: "vkbr_bgpu"
+  version: "04"
+  description: "Профиль для ВКБР БГПУ. Нормоконтроль обязателен (п. 5.1)."
+  source_document: "СТО 7.3-2.5.02-2023"
+
+# ===== ОБЩИЕ ТРЕБОВАНИЯ К ТЕКСТУ (п. 6.1) =====
+font:
+  name: "Times New Roman"
+  size: 14
+  color: "000000"
+  style: "обычный"
+
+paragraph:
+  line_spacing: 1.5
+  first_line_indent_cm: 1.25
+  alignment: "justify"
+  hyphenation: true
+  space_before_pt: 0
+  space_after_pt: 0
+
+page:
+  format: "A4"
+  margins_cm:
+    left: 3.0
+    right: 1.5
+    top: 2.0
+    bottom: 2.0
+  orientation: "portrait"
+
+# ===== НУМЕРАЦИЯ СТРАНИЦ (п. 6.5) =====
+pagination:
+  enabled: true
+  position: "top-right"
+  font_name: "Times New Roman"
+  font_size: 12
+  start_from_page: 3            # подтверждено п. 6.5.1 первоисточника — см. примечание вверху файла
+  hide_on_first_pages: true     # титул, задание, реферат, оглавление
+  no_dot_at_end: true
+
+# ===== ТИТУЛЬНЫЙ ЛИСТ (п. 6.2, прил. В) =====
+title_page:
+  template: "vkbr_title_bgpu"   # ИСПРАВЛЕНО (было "vkr_title_bgpu") — см. примечание вверху файла
+  text_alignment: "center"      # см. пояснение в kr_bgpu.yaml
+  signatures:
+    - "Исполнитель"
+    - "Руководитель"
+    - "Рецензент"
+    - "Нормоконтроль"
+    - "Защита состоялась"
+    - "Председатель ГЭК"
+  has_approval_stamp: true
+  approval_position: "top-right"
+  has_department: true
+  has_faculty: true
+
+# ===== СТРУКТУРА РАБОТЫ (п. 6.1.7–6.1.9, прил. Д) =====
+structure:
+  elements:
+    - id: "assignment"
+      title: "ЗАДАНИЕ"
+      page_break_before: false
+      numbered: false
+      in_toc: false
+      no_page_number: true
+    - id: "abstract"
+      title: "РЕФЕРАТ"
+      page_break_before: false
+      numbered: false
+      in_toc: false
+      no_page_number: true
+    - id: "toc"
+      title: "ОГЛАВЛЕНИЕ"
+      page_break_before: false
+      numbered: false
+      in_toc: false
+      no_page_number: true
+      auto_generated: true
+    - id: "introduction"
+      title: "ВВЕДЕНИЕ"
+      page_break_before: true
+      numbered: false
+      in_toc: true
+    - id: "main"
+      # См. пояснение в kr_bgpu.yaml — по п. 6.1.9 первоисточника
+      # "ОСНОВНАЯ ЧАСТЬ" не входит в перечень официальных названий разделов,
+      # названия глав выбирает автор (п. 6.4.5).
+      title: null
+      flexible_title: true
+      page_break_before: true
+      numbered: true
+      in_toc: true
+      chapters_from_new_page: true
+    - id: "conclusion"
+      title: "ЗАКЛЮЧЕНИЕ"
+      page_break_before: true
+      numbered: false
+      in_toc: true
+    - id: "references"
+      title: "СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ"
+      page_break_before: true
+      numbered: false
+      in_toc: true
+    - id: "appendices"
+      title: "ПРИЛОЖЕНИЯ"
+      page_break_before: true
+      numbered: false
+      in_toc: true
+
+# ===== РЕФЕРАТ (п. 6.3.4–6.3.7, прил. Ж) =====
+abstract:
+  required: true
+  elements:
+    - "сведения об объеме работы (страниц без приложений)"
+    - "количество иллюстраций"
+    - "количество таблиц"
+    - "количество приложений"
+    - "количество частей работы"
+    - "количество использованных источников"
+    - "перечень ключевых слов (5–15, прописными, через запятую, в именительном падеже)"
+    - "текст реферата (объект, цель, результаты)"
+  keyword_count_min: 5
+  keyword_count_max: 15
+  keyword_case: "uppercase"
+
+# ===== ЗАДАНИЕ (п. 6.3.1–6.3.3, прил. Е) =====
+assignment:
+  required: true
+  topic_must_match_order: true
+  correction_after_approval: false
+  form: "приложение Е"
+
+# ===== ЗАГОЛОВКИ (п. 6.4.10, прил. А) =====
+headings:
+  structural:
+    alignment: "center"
+    case: "uppercase"
+    dot_at_end: false
+    underline: false
+    font_name: "Times New Roman"
+    font_size: 14
+    space_after_pt: 12
+  chapter:
+    alignment: "justify"
+    case: "uppercase"
+    dot_at_end: false
+    underline: false
+    first_line_indent_cm: 1.25
+    hyphenation: false
+  section:
+    case: "capitalize"
+    alignment: "justify"
+    dot_at_end: false
+    underline: false
+    first_line_indent_cm: 1.25
+    hyphenation: false
+  spacing_between_heading_and_text: 2
+
+# ===== ИЛЛЮСТРАЦИИ (п. 6.11) =====
+figures:
+  numbering: "continuous"
+  single_caption: "Рисунок 1"
+  caption_position: "below"
+  caption_alignment: "center"
+  caption_format: "Рисунок {n} – {title}"
+  caption_font_size: 14
+  in_appendix: "appendix_letter"
+  reference_template: "... в соответствии с рисунком {n}"
+
+# ===== ТАБЛИЦЫ (п. 6.10) =====
+tables:
+  numbering: "continuous"
+  caption_position: "above"
+  caption_alignment: "left"
+  caption_no_indent: true
+  caption_format: "Таблица {n} – {title}"
+  caption_font_size: 14
+  caption_separator: "dash"
+  in_appendix: "appendix_letter"
+  line_spacing: 1.5
+  continuation_label: "Продолжение таблицы {n}"
+  reference_template: "... в таблице {n}"
+  allow_smaller_font: true
+
+# ===== ФОРМУЛЫ (п. 6.12) =====
+formulas:
+  numbering: "continuous"
+  alignment: "center"
+  number_position: "right"
+  number_format: "({n})"
+  in_appendix: "appendix_letter"
+  reference_template: "... в формуле ({n})"
+  explain_symbols: true
+  explain_start_word: "где"
+  line_spacing_before_after: 1
+
+# ===== ЛИСТИНГИ ПРОГРАММНОГО КОДА =====
+# ВНИМАНИЕ: этого раздела НЕТ в тексте СТО 7.3-2.5.02-2023 — добавлено по
+# прямому указанию пользователя (см. комментарий в kr_bgpu.yaml).
+code_listings:
+  font_name: "Courier New"
+  font_size: 12
+  style_names: ["Code", "Листинг", "HTML Code", "Source Code"]
+  caption_format: "Листинг {n} – {title}"
+  caption_position: "above"     # как у таблиц: подпись над листингом
+  caption_alignment: "left"     # подпись оформляется так же, как подпись к таблице:
+  caption_no_indent: true       # по левому краю, без абзацного отступа
+  numbering: "continuous"
+
+# ===== СПИСОК ИСТОЧНИКОВ (п. 7) =====
+references:
+  title: "СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ"
+  gost: "ГОСТ Р 7.0.100-2018"
+  min_count: 35
+  min_count_last_years: 20
+  ordering: "alphabetical"
+  numbering: "arabic"
+  number_format: "{n}."
+  # По образцу приложения Л СТО: записи оформлены как обычный текст — абзацный
+  # отступ первой строки (1,25 см), по ширине; выступ («висячая» строка) не применяется.
+  hanging_indent: false
+  # Каждая запись проверяется отдельно (analyzers/references_checker.py): нумерация,
+  # «Фамилия, И. О.», знаки « . – » / « : » / « / » / « // », год, объём, ISBN,
+  # URL и дата обращения, алфавитный порядок (п. 7.1–7.7 СТО, ГОСТ Р 7.0.100-2018).
+  check_entries: true
+  mixed_ordering_forbidden: true
+
+# ===== БИБЛИОГРАФИЧЕСКИЕ ССЫЛКИ (п. 8) =====
+citations:
+  types_allowed:
+    - "inline"
+    - "footnote"
+    - "endnote"
+  mixed_types_forbidden: true
+  inline_format: "(Автор. Название. Город, Год. С. {n})"
+  footnote_format: "Автор. Название. Город, Год. С. {n}."
+  endnote_format: "[{n}, с. {page}]"
+  repeat_format: "Там же. С. {page}"
+  quote_format: "Цит. по: {source}"
+
+# ===== ПРИЛОЖЕНИЯ (п. 6.6) =====
+appendices:
+  title: "ПРИЛОЖЕНИЯ"
+  page_break_before: true
+  lettering: "russian_uppercase"
+  single_appendix: "Приложение А"
+  label_alignment: "center"
+  title_alignment: "center"
+  numbering_within: true
+  page_break_each: true
+  continuous_pagination: true
+
+# ===== ТРЕБОВАНИЯ К ОБЪЁМУ (прил. А) =====
+volume:
+  min_pages: 40
+  max_pages: 90
+  exclude_appendices: true
+
+# ===== ОСОБЫЕ ПРАВИЛА (нюансы ВКБР) =====
+special_rules:
+  normocontrol_required: true
+  assignment_required: true
+  abstract_required: true
+  output_after_chapter: true
+  output_in_toc: false
+  chapter_new_page: true
+  structural_new_page: true
+  initials_before_surname: true
+  quote_marks: "«»"
+  nested_quote_marks: "\u201c\u201d"
+  hyphenation_in_headings: false
+  dashes_in_text: "—"
+  normocontrol_report: "приложение А"
+  return_without_review_cases:
+    - "нарушение комплектации"
+    - "отсутствие обязательных подписей"
+    - "небрежное выполнение"
+  signature_before_approval: true

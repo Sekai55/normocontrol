@@ -1,0 +1,20 @@
+# Без этого файла `COPY . .` копировал в Linux-образ node_modules,
+# установленный на Windows: бинарники .node несовместимы и сборка падала,
+# а контекст сборки раздувался на ~80 МБ.
+
+node_modules/
+dist/
+
+.env
+.env.*
+!.env.example
+
+npm-debug.log*
+yarn-error.log*
+
+.git/
+.gitignore
+.idea/
+.vscode/
+
+*.md

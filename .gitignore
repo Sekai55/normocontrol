@@ -1,0 +1,43 @@
+# --- Python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Локальная БД и файлы, создаваемые при запуске вне контейнера
+backend/data/
+
+# --- Окружение и секреты --------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# --- Node / frontend ------------------------------------------------------
+node_modules/
+dist/
+npm-debug.log*
+yarn-error.log*
+*.tsbuildinfo
+
+# Артефакты `tsc -b` (в нормальной сборке уходят в node_modules/.tmp)
+frontend/vite.config.js
+frontend/vite.config.d.ts
+
+# --- Docker и бэкапы ------------------------------------------------------
+backups/
+caddy-root.crt
+*.log
+
+# --- IDE / ОС -------------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

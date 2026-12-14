@@ -1,0 +1,29 @@
+# Контекст сборки backend не должен включать локальное окружение и данные:
+# venv ~80 МБ, SQLite-база и .env незачем гонять в демон Docker и тем более
+# попадать в образ.
+
+venv/
+.venv/
+env/
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Локальная БД и файлы, которые создаёт приложение при запуске вне контейнера
+data/
+
+# Секреты и локальная конфигурация (в контейнере всё приходит из environment)
+.env
+.env.*
+!.env.example
+
+.git/
+.gitignore
+.idea/
+.vscode/
+
+*.md

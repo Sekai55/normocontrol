@@ -1,0 +1,252 @@
+# profiles/kr_bgpu.yaml
+# СТО 7.3-2.5.02-2023, БГПУ. Курсовая работа.
+#
+# Формат: корневой ключ "profile" содержит поля, которые маппятся напрямую
+# в плоскую модель Profile (font/paragraph/page/headings.structural — см.
+# app/main.py -> _load_full_profile_yaml). Всё остальное сохраняется как есть
+# в поле extended_rules и используется структурным анализатором
+# (app/analyzers/structural_rules.py) там, где это реализуемо через
+# python-docx, а для остального служит справочной информацией.
+profile:
+  name: "КР — БГПУ (СТО 7.3-2.5.02-2023)"
+  code: "kr_bgpu"
+  version: "04"
+  description: "Профиль для курсовых работ БГПУ. Нормоконтроль не обязателен (п. 5.9)."
+  source_document: "СТО 7.3-2.5.02-2023"
+
+# ===== ОБЩИЕ ТРЕБОВАНИЯ К ТЕКСТУ (п. 6.1) =====
+font:
+  name: "Times New Roman"
+  size: 14
+  color: "000000"              # чёрный
+  style: "обычный"
+
+paragraph:
+  line_spacing: 1.5
+  first_line_indent_cm: 1.25
+  alignment: "justify"         # по ширине
+  hyphenation: true            # обязательное включение переноса слов
+  space_before_pt: 0
+  space_after_pt: 0
+
+page:
+  format: "A4"
+  margins_cm:
+    left: 3.0                  # 30 мм
+    right: 1.5                 # 10–15 мм
+    top: 2.0                   # 20 мм
+    bottom: 2.0                # 20 мм
+  orientation: "portrait"
+
+# ===== НУМЕРАЦИЯ СТРАНИЦ (п. 6.5) =====
+pagination:
+  enabled: true
+  position: "top-right"
+  font_name: "Times New Roman"
+  font_size: 12
+  start_from_page: 3           # титул(1) + содержание(2) скрыты -> ВВЕДЕНИЕ = стр. 3
+  hide_on_first_pages: true    # титульный лист и содержание
+  no_dot_at_end: true
+
+# ===== ТИТУЛЬНЫЙ ЛИСТ (п. 6.2, прил. Б) =====
+title_page:
+  template: "kr_title_bgpu"    # Приложение Б
+  # Оформление титульного листа задаётся образцом (приложение Б), а не
+  # текстовым правилом в СТО, поэтому центрирование текста на нём допустимо
+  # (уточнение пользователя) — носит справочный характер, structural_rules.py
+  # не проверяет содержимое титульного листа автоматически.
+  text_alignment: "center"
+  signatures:
+    - "Исполнитель"
+    - "Руководитель"
+    - "Защита состоялась"
+  has_department: true
+  has_faculty: true
+
+# ===== СТРУКТУРА РАБОТЫ (п. 6.1.7–6.1.9, прил. Г) =====
+structure:
+  elements:
+    - id: "content"
+      title: "СОДЕРЖАНИЕ"
+      page_break_before: true
+      numbered: false
+      in_toc: false
+    - id: "introduction"
+      title: "ВВЕДЕНИЕ"
+      page_break_before: true
+      numbered: false
+      in_toc: true
+    - id: "main"
+      # ВАЖНО (сверено с первоисточником, п. 6.1.9): официальный перечень
+      # названий структурных элементов документа — «ЗАДАНИЕ», «РЕФЕРАТ»,
+      # «ОГЛАВЛЕНИЕ (СОДЕРЖАНИЕ)», «ВВЕДЕНИЕ», «ЗАКЛЮЧЕНИЕ», «СПИСОК
+      # ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ», «ПРИЛОЖЕНИЯ» — раздела «ОСНОВНАЯ ЧАСТЬ»
+      # в нём нет. Названия глав основной части автор выбирает сам по
+      # содержанию (п. 6.4.5, пример: "3 МЕТОДЫ ИСПЫТАНИЙ"), поэтому title
+      # намеренно не задан — structural_rules.py не ищет точное совпадение
+      # текста, а проверяет наличие хотя бы одной пронумерованной главы.
+      title: null
+      flexible_title: true
+      page_break_before: true
+      numbered: true
+      in_toc: true
+      chapters_from_new_page: true
+    - id: "conclusion"
+      title: "ЗАКЛЮЧЕНИЕ"
+      page_break_before: true
+      numbered: false
+      in_toc: true
+    - id: "references"
+      title: "СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ"
+      page_break_before: true
+      numbered: false
+      in_toc: true
+    - id: "appendices"
+      title: "ПРИЛОЖЕНИЯ"
+      page_break_before: true
+      numbered: false
+      in_toc: true
+
+# ===== ЗАГОЛОВКИ (п. 6.4.10, прил. А) =====
+headings:
+  structural:
+    alignment: "center"
+    case: "uppercase"          # прописными
+    dot_at_end: false
+    underline: false
+    font_name: "Times New Roman"
+    font_size: 14
+    space_after_pt: 12
+  chapter:
+    alignment: "justify"
+    # Для КР регистр названия главы обычный (первая буква прописная):
+    # так оформлены главы в образце «Пример оформления содержания КР»
+    # (приложение Г СТО: «1 Понятие и причины ошибки в иноязычной речи»).
+    # Для ВКР — прописными (приложение Д), см. vkbr_bgpu.yaml.
+    case: "capitalize"
+    dot_at_end: false
+    underline: false
+    first_line_indent_cm: 1.25
+    hyphenation: false         # переносы в заголовках не допускаются
+  section:
+    case: "capitalize"         # с прописной буквы
+    alignment: "justify"
+    dot_at_end: false
+    underline: false
+    first_line_indent_cm: 1.25
+    hyphenation: false
+  spacing_between_heading_and_text: 2  # два одинарных интервала
+
+# ===== ИЛЛЮСТРАЦИИ (п. 6.11) =====
+figures:
+  numbering: "continuous"
+  single_caption: "Рисунок 1"
+  caption_position: "below"
+  caption_alignment: "center"
+  caption_format: "Рисунок {n} – {title}"
+  caption_font_size: 14
+  in_appendix: "appendix_letter"
+  reference_template: "... в соответствии с рисунком {n}"
+
+# ===== ТАБЛИЦЫ (п. 6.10) =====
+tables:
+  numbering: "continuous"
+  caption_position: "above"
+  caption_alignment: "left"
+  caption_no_indent: true
+  caption_format: "Таблица {n} – {title}"
+  caption_font_size: 14
+  caption_separator: "dash"
+  in_appendix: "appendix_letter"
+  line_spacing: 1.5
+  continuation_label: "Продолжение таблицы {n}"
+  reference_template: "... в таблице {n}"
+  allow_smaller_font: true
+
+# ===== ФОРМУЛЫ (п. 6.12) =====
+formulas:
+  numbering: "continuous"
+  alignment: "center"
+  number_position: "right"
+  number_format: "({n})"
+  in_appendix: "appendix_letter"
+  reference_template: "... в формуле ({n})"
+  explain_symbols: true
+  explain_start_word: "где"
+  line_spacing_before_after: 1
+
+# ===== ЛИСТИНГИ ПРОГРАММНОГО КОДА =====
+# ВНИМАНИЕ: этого раздела НЕТ в тексте СТО 7.3-2.5.02-2023 (документ
+# рассчитан на любые направления подготовки и не упоминает код/листинги).
+# Добавлено по прямому указанию пользователя — вероятно, действует
+# дополнительное требование выпускающей кафедры для технических
+# специальностей. Проверьте это правило с кафедрой отдельно.
+code_listings:
+  font_name: "Courier New"
+  font_size: 12
+  # Эвристика поиска "параграфов с кодом" в документе — по имени стиля
+  # абзаца (см. structural_rules.py::_check_code_listings). При необходимости
+  # добавьте сюда название своего стиля Word для оформления кода.
+  style_names: ["Code", "Листинг", "HTML Code", "Source Code"]
+  caption_format: "Листинг {n} – {title}"
+  caption_position: "above"     # как у таблиц: подпись над листингом
+  caption_alignment: "left"     # подпись оформляется так же, как подпись к таблице:
+  caption_no_indent: true       # по левому краю, без абзацного отступа
+  numbering: "continuous"
+
+# ===== СПИСОК ИСТОЧНИКОВ (п. 7) =====
+references:
+  title: "СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ"
+  gost: "ГОСТ Р 7.0.100-2018"
+  min_count: 0                  # не регламентировано для КР
+  ordering: "alphabetical"
+  numbering: "arabic"
+  number_format: "{n}."
+  # По образцу приложения Л СТО: записи оформлены как обычный текст — абзацный
+  # отступ первой строки (1,25 см), по ширине; выступ («висячая» строка) не применяется.
+  hanging_indent: false
+  # Каждая запись проверяется отдельно (analyzers/references_checker.py): нумерация,
+  # «Фамилия, И. О.», знаки « . – » / « : » / « / » / « // », год, объём, ISBN,
+  # URL и дата обращения, алфавитный порядок (п. 7.1–7.7 СТО, ГОСТ Р 7.0.100-2018).
+  check_entries: true
+  mixed_ordering_forbidden: true
+
+# ===== БИБЛИОГРАФИЧЕСКИЕ ССЫЛКИ (п. 8) =====
+citations:
+  types_allowed:
+    - "inline"
+    - "footnote"
+    - "endnote"
+  mixed_types_forbidden: true
+  inline_format: "(Автор. Название. Город, Год. С. {n})"
+  footnote_format: "Автор. Название. Город, Год. С. {n}."
+  endnote_format: "[{n}, с. {page}]"
+  repeat_format: "Там же. С. {page}"
+  quote_format: "Цит. по: {source}"
+
+# ===== ПРИЛОЖЕНИЯ (п. 6.6) =====
+appendices:
+  title: "ПРИЛОЖЕНИЯ"
+  page_break_before: true
+  lettering: "russian_uppercase"   # А, Б, В... кроме Ё, З, Й, О, Ч, Ь, Ы, Ъ
+  single_appendix: "Приложение А"
+  label_alignment: "center"
+  title_alignment: "center"
+  numbering_within: true
+  page_break_each: true
+  continuous_pagination: true
+
+# ===== ОСОБЫЕ ПРАВИЛА (нюансы КР) =====
+special_rules:
+  normocontrol_required: false
+  assignment_required: false
+  abstract_required: false
+  output_after_chapter: true
+  output_in_toc: false
+  chapter_new_page: true
+  structural_new_page: true
+  initials_before_surname: true
+  quote_marks: "«»"
+  nested_quote_marks: "\u201c\u201d"
+  hyphenation_in_headings: false
+  dashes_in_text: "—"
