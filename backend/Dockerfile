@@ -2,7 +2,7 @@
 # build-essential нужен только здесь (на случай, если у какой-то
 # транзитивной зависимости нет готового wheel под cp311/manylinux),
 # в итоговый образ он не попадает.
-FROM python:3.11-slim AS builder
+FROM python:3.13-slim AS builder
 
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1 \
     PIP_NO_CACHE_DIR=1
@@ -17,7 +17,7 @@ RUN pip wheel --wheel-dir /wheels -r requirements.txt
 
 
 # --- Этап 2: runtime ------------------------------------------------------
-FROM python:3.11-slim
+FROM python:3.13-slim
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
