@@ -4,7 +4,7 @@ python-docx==1.1.2
 SQLAlchemy==2.0.30
 pydantic==2.7.4
 pydantic-settings==2.3.4
-PyYAML==6.0.1
+PyYAML==6.0.4
 openai==1.35.7
 # openai==1.35.7 передаёт в httpx.Client(...) аргумент "proxies", который
 # в httpx 0.28+ убрали (TypeError: Client.__init__() got an unexpected
