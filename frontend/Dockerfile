@@ -14,7 +14,7 @@ RUN npm run build
 
 
 # --- Этап 2: раздача статики ---------------------------------------------
-FROM nginx:1.27-alpine
+FROM nginx:1.29-alpine
 
 LABEL org.opencontainers.image.title="Нормоконтроль документов Word — frontend" \
       org.opencontainers.image.description="Статика React SPA и reverse proxy к backend" \
